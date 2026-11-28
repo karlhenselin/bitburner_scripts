@@ -167,7 +167,7 @@ export async function main(ns) {
     if (targetTradeFunds <= MIN_RESERVE) recovStr = "\u001b[31m[LOW FUNDS]\u001b[0m";
 
     printBorder(ns, TOTAL_BORDER_CHARS);
-    printTitle(ns, `HYDRA v1.7 [${spinChar}] FUND: ${ns.formatNumber(targetTradeFunds)} [${modeStr}] ${recovStr}`, TOTAL_BORDER_CHARS);
+    printTitle(ns, `HYDRA v1.7 [${spinChar}] FUND: ${ns.format.number(targetTradeFunds)} [${modeStr}] ${recovStr}`, TOTAL_BORDER_CHARS);
     printBorder(ns, TOTAL_BORDER_CHARS, "├", "┤");
     
     printRow(ns, C, "SYM", "TYPE", "SHARES", "AVG", "CURR", "FCST", "STAT", "PROFIT", "");
@@ -186,20 +186,20 @@ export async function main(ns) {
       printRow(ns, C,
         p.sym, 
         p.posType,
-        ns.formatNumber(sharesDisplay, 1), 
-        ns.formatNumber(avgPxDisplay, 1), 
-        ns.formatNumber(currPxDisplay, 1), 
+        ns.format.number(sharesDisplay, 1), 
+        ns.format.number(avgPxDisplay, 1), 
+        ns.format.number(currPxDisplay, 1), 
         `${trend} ${p.forecast.toFixed(2)}`,
         p.status,
-        ns.formatNumber(p.profit), 
+        ns.format.number(p.profit), 
         color
       );
     }
 
     printBorder(ns, TOTAL_BORDER_CHARS, "├", "┤");
-    printTitle(ns, `PORTFOLIO: ${ns.formatNumber(portfolioValue)} | ASSETS: ${ns.formatNumber(targetTradeFunds + portfolioValue)}`, TOTAL_BORDER_CHARS);
-    printTitle(ns, `SESSION:   ${ns.formatNumber(sessionProfit)}`, TOTAL_BORDER_CHARS);
-    printTitle(ns, `LIFETIME:  ${ns.formatNumber(lifetimeProfit)}`, TOTAL_BORDER_CHARS);
+    printTitle(ns, `PORTFOLIO: ${ns.format.number(portfolioValue)} | ASSETS: ${ns.format.number(targetTradeFunds + portfolioValue)}`, TOTAL_BORDER_CHARS);
+    printTitle(ns, `SESSION:   ${ns.format.number(sessionProfit)}`, TOTAL_BORDER_CHARS);
+    printTitle(ns, `LIFETIME:  ${ns.format.number(lifetimeProfit)}`, TOTAL_BORDER_CHARS);
     printBorder(ns, TOTAL_BORDER_CHARS, "└", "┘");
 
     let finalHeight = WINDOW_HEIGHT > 0 ? WINDOW_HEIGHT : (11 + activePositions.length) * 23 + 40;

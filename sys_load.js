@@ -39,7 +39,7 @@ export async function main(ns) {
         printLine(ns, "ACTIVE TASKS", "RAM ALLOCATED", "\u001b[36m", CHAR_WIDTH);
         
         for (let [name, ram] of sorted) {
-            printLine(ns, name, ns.formatRam(ram), "", CHAR_WIDTH);
+            printLine(ns, name, ns.format.ram(ram), "", CHAR_WIDTH);
         }
 
         printBorder(ns, CHAR_WIDTH, "└", "┘");

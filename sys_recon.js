@@ -33,7 +33,7 @@ export async function main(ns) {
             hnCores += stats.cores; // Fixed property access
         }
 
-        const pservs = ns.getPurchasedServers();
+        const pservs = ns.cloud.getServerNames();
         let pRam = 0;
         for (let s of pservs) {
             pRam += ns.getServerMaxRam(s);
@@ -49,22 +49,22 @@ export async function main(ns) {
         printBorder(ns, CHAR_WIDTH, "├", "┤");
 
         printLine(ns, ">>> HOME SYSTEM", "", "\u001b[36m", CHAR_WIDTH);
-        printLine(ns, "RAM:", ns.formatRam(homeRam), "", CHAR_WIDTH);
+        printLine(ns, "RAM:", ns.format.ram(homeRam), "", CHAR_WIDTH);
         printLine(ns, "CPU Cores:", homeCores, "", CHAR_WIDTH);
         printBorder(ns, CHAR_WIDTH, "├", "┤");
 
         printLine(ns, ">>> HACKNET FLEET", "", "\u001b[36m", CHAR_WIDTH);
         printLine(ns, "Active Nodes:", hnNodes, "", CHAR_WIDTH);
-        printLine(ns, "Total HN RAM:", ns.formatRam(hnRam), "", CHAR_WIDTH);
+        printLine(ns, "Total HN RAM:", ns.format.ram(hnRam), "", CHAR_WIDTH);
         printLine(ns, "Total HN Cores:", hnCores, "", CHAR_WIDTH);
         printBorder(ns, CHAR_WIDTH, "├", "┤");
 
         printLine(ns, ">>> PURCHASED FLEET", "", "\u001b[36m", CHAR_WIDTH);
-        printLine(ns, "Servers:", `${pservs.length} / ${ns.getPurchasedServerLimit()}`, "", CHAR_WIDTH);
-        printLine(ns, "Fleet RAM:", ns.formatRam(pRam), "", CHAR_WIDTH);
+        printLine(ns, "Servers:", `${pservs.length} / ${ns.cloud.getServerLimit()}`, "", CHAR_WIDTH);
+        printLine(ns, "Fleet RAM:", ns.format.ram(pRam), "", CHAR_WIDTH);
         printBorder(ns, CHAR_WIDTH, "├", "┤");
 
-        printLine(ns, "NETWORK TOTAL RAM:", ns.formatRam(totalRam), "\u001b[32m", CHAR_WIDTH);
+        printLine(ns, "NETWORK TOTAL RAM:", ns.format.ram(totalRam), "\u001b[32m", CHAR_WIDTH);
         printLine(ns, "NETWORK TOTAL CORES:", totalCores, "\u001b[32m", CHAR_WIDTH);
         printBorder(ns, CHAR_WIDTH, "└", "┘");
 

@@ -53,7 +53,7 @@ export async function main(ns) {
                 let cost = ns.getScriptRam(mod.name);
                 let free = ns.getServerMaxRam("home") - ns.getServerUsedRam("home");
                 if (cost > free) {
-                    status = "WAITING"; diag = `${ns.formatRam(cost)} RAM`;
+                    status = "WAITING"; diag = `${ns.format.ram(cost)} RAM`;
                 } else {
                     let pid = ns.run(mod.name);
                     if (pid !== 0) {

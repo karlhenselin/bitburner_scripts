@@ -53,21 +53,21 @@ export async function main(ns) {
         printLine(ns, `RESOURCE MANAGER v5.2 [${spinChar}]`, "", "", CHAR_WIDTH);
         printBorder(ns, CHAR_WIDTH, "├", "┤");
 
-        printLine(ns, "Current Funds:", `$${ns.formatNumber(money)}`, "", CHAR_WIDTH);
+        printLine(ns, "Current Funds:", `$${ns.format.number(money)}`, "", CHAR_WIDTH);
         printLine(ns, "Priority Goal:", goalName, "", CHAR_WIDTH);
-        printLine(ns, "Goal Cost:", `$${ns.formatNumber(nextCost)}`, "", CHAR_WIDTH);
+        printLine(ns, "Goal Cost:", `$${ns.format.number(nextCost)}`, "", CHAR_WIDTH);
         printBorder(ns, CHAR_WIDTH, "├", "┤");
 
         // Combined Node Status
         printLine(ns, "Active Nodes:", currentNodes, "", CHAR_WIDTH); // [cite: 193]
-        printLine(ns, "Combined Production:", `$${ns.formatNumber(totalProduction)}/s`, "", CHAR_WIDTH); // [cite: 193]
-        printLine(ns, "Total Safety Floor:", `$${ns.formatNumber(threshold)}`, "", CHAR_WIDTH); // [cite: 194]
+        printLine(ns, "Combined Production:", `$${ns.format.number(totalProduction)}/s`, "", CHAR_WIDTH); // [cite: 193]
+        printLine(ns, "Total Safety Floor:", `$${ns.format.number(threshold)}`, "", CHAR_WIDTH); // [cite: 194]
         printBorder(ns, CHAR_WIDTH, "├", "┤");
 
         let statusText = displayBudget > 0 ? "OPTIMIZING" : "PROTECTING";
         let statusColor = displayBudget > 0 ? "\u001b[32m" : "\u001b[33m"; // [cite: 197]
         printLine(ns, "STATUS:", statusText, statusColor, CHAR_WIDTH);
-        printLine(ns, `Available Budget: $${ns.formatNumber(displayBudget)}`, "", "", CHAR_WIDTH);
+        printLine(ns, `Available Budget: $${ns.format.number(displayBudget)}`, "", "", CHAR_WIDTH);
         
         printBorder(ns, CHAR_WIDTH, "└", "┘");
 

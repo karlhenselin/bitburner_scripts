@@ -57,8 +57,8 @@ export async function main(ns) {
             if (hack > playerHack) continue;
 
             let rooted = ns.hasRootAccess(s);
-            let maxMoneyStr = ns.formatNumber(maxMoneyVal);
-            let currMoneyStr = ns.formatNumber(currMoneyVal); // NEW
+            let maxMoneyStr = ns.format.number(maxMoneyVal);
+            let currMoneyStr = ns.format.number(currMoneyVal); // NEW
             
             let prefix = "[!]"; 
             let color = "\u001b[33m"; // Yellow

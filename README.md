@@ -1,5 +1,5 @@
 # Hydra Botnet Manager
-### Automated Distributed Hacking Suite for Bitburner v2.8.1
+### Automated Distributed Hacking Suite for Bitburner v3.0.0
 
 ---
 
@@ -13,7 +13,7 @@ The **Hydra Botnet Manager** is a comprehensive automation framework for Bitburn
 
 - **Automated Network Exploitation**: Scan, root, and deploy scripts across all reachable servers
 - **Dynamic Target Selection**: Prioritizes targets based on hacking level and available network resources
-- **Intelligent Resource Management**: Coordinates Hacknet nodes and purchased servers with priority-based budgeting
+- **Intelligent Resource Management**: Coordinates Hacknet nodes and cloud servers with priority-based budgeting
 - **Darkweb Integration**: Automatically purchases port opener tools and critical programs
 - **Contract Solver**: Detects and solves coding contracts with skill-based filtering
 - **Real-Time Monitoring**: Multiple dashboard views for network status, resource utilization, and system diagnostics
@@ -86,13 +86,13 @@ The startup script will automatically launch all modules and position their wind
 ---
 
 ### `pserv.js` v3.7
-**Private server fleet manager** with synchronized budgeting.
+**Cloud server fleet manager** with synchronized budgeting.
 
-- **Function**: Purchases and upgrades private servers (Daemon-X series)
+- **Function**: Purchases and upgrades cloud servers (Daemon-X series) via `ns.cloud`
 - **Window Position**: Center-bottom (635, 750)
 - **Strategy**:
-  - Buys 8GB servers until fleet limit reached
-  - Upgrades lowest-RAM server when fleet is full
+  - Buys 8GB servers until `ns.cloud.getServerLimit()` is reached
+  - Upgrades lowest-RAM server when fleet is full, up to `ns.cloud.getRamLimit()`
   - Syncs priority threshold with darkweb goals
 - **Displays**:
   - Fleet status (current/max servers)
@@ -169,7 +169,7 @@ The startup script will automatically launch all modules and position their wind
 ### `sys_recon.js` v1.1
 **Hardware diagnostics** - System-wide resource inventory.
 
-- Displays Home, Hacknet, and Private Server stats
+- Displays Home, Hacknet, and cloud server stats
 - Shows total network RAM and CPU cores
 - Real-time monitoring of infrastructure capacity
 
@@ -286,12 +286,12 @@ When launched via `startup.js`, modules should ideally arrange in this layout:
 | Script | Version | Last Update | Key Changes |
 |--------|---------|-------------|-------------|
 | hydra.js | 12.2 | 2026-01-28 | Compacted CASH column, fixed TARGET alignment |
-| pserv.js | 3.7 | - | Added Current Funds and Fleet Status tracking |
+| pserv.js | 3.7 | 2026-11-28 | Migrated purchased-server APIs to Bitburner 3.0 `ns.cloud` |
 | manager.js | 5.2 | - | Combined production display, priority sync |
 | darkweb.js | 4.3 | - | Consolidated status line, progress tracking |
 | scanner.js | 4.0 | 2026-01-27 | Added Current Money column |
 | contractor.js | 3.7 | - | Intelligent skill-based filtering |
-| sys_recon.js | 1.1 | - | Fixed Hacknet property access |
+| sys_recon.js | 1.1 | 2026-11-28 | Migrated cloud fleet listing to `ns.cloud` |
 | sys_load.js | 1.1 | - | Resource utilization tracking |
 | dashboard.js | 66.0 | - | Top-lock scroll fix |
 
@@ -322,7 +322,7 @@ When launched via `startup.js`, modules should ideally arrange in this layout:
 
 ### Low Income Despite Many Targets
 **Symptom**: Income stagnant with multiple active targets
-**Solution**: Increase network RAM (buy more servers or upgrade existing)
+**Solution**: Increase network RAM (buy more cloud servers or upgrade existing)
 
 ### Contracts Showing "SKIPPED"
 **Symptom**: Contractor not solving available contracts
@@ -356,7 +356,7 @@ let budget = (surplus > 0) ? surplus * 0.10 : 0; // Change 0.10 to adjust percen
 
 **Architecture**: Hydra Framework  
 **Version**: Production Release v12.x  
-**Game**: Bitburner v2.8.1  
+**Game**: Bitburner v3.0.0  
 **License**: Open Source
 
 ---

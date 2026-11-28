@@ -24,7 +24,7 @@ export async function main(ns) {
             const salePrice = ns.stock.sellStock(sym, shares);
             const profit = (salePrice - avgPx) * shares - 200000; // 100k buy + 100k sell commission
             liquidationProfit += profit;
-            ns.tprint(`[SOLD] ${sym}: ${ns.formatNumber(shares)} shares (Profit: ${ns.formatNumber(profit)})`);
+            ns.tprint(`[SOLD] ${sym}: ${ns.format.number(shares)} shares (Profit: ${ns.format.number(profit)})`);
         }
         
         // SELL SHORT
@@ -32,7 +32,7 @@ export async function main(ns) {
             const salePrice = ns.stock.sellShort(sym, sharesShort);
             const profit = (avgPxShort - salePrice) * sharesShort - 200000;
             liquidationProfit += profit;
-            ns.tprint(`[COVER] ${sym}: ${ns.formatNumber(sharesShort)} shares (Profit: ${ns.formatNumber(profit)})`);
+            ns.tprint(`[COVER] ${sym}: ${ns.format.number(sharesShort)} shares (Profit: ${ns.format.number(profit)})`);
         }
     }
 
@@ -50,9 +50,9 @@ export async function main(ns) {
     // 3. FINAL REPORT
     const totalCash = ns.getServerMoneyAvailable("home");
     ns.tprint("----------------------------------------");
-    ns.tprint(`LIQUIDATION PROFIT: ${ns.formatNumber(liquidationProfit)}`);
-    ns.tprint(`LIFETIME PROFIT:    ${ns.formatNumber(lifetimeProfit)}`);
-    ns.tprint(`TOTAL CASH ON HAND: ${ns.formatNumber(totalCash)}`);
+    ns.tprint(`LIQUIDATION PROFIT: ${ns.format.number(liquidationProfit)}`);
+    ns.tprint(`LIFETIME PROFIT:    ${ns.format.number(lifetimeProfit)}`);
+    ns.tprint(`TOTAL CASH ON HAND: ${ns.format.number(totalCash)}`);
     ns.tprint("========================================");
     ns.tprint("READY FOR AUGMENTATION INSTALL.");
 }

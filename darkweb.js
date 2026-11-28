@@ -54,13 +54,13 @@ export async function main(ns) {
     printBorder(ns, CHAR_WIDTH);
     printLine(ns, `DARKWEB ADVISOR v4.3 [${spinChar}]`, "", "", CHAR_WIDTH);
     printBorder(ns, CHAR_WIDTH, "├", "┤");
-    printLine(ns, "Current Funds:", `$${ns.formatNumber(money)}`, "", CHAR_WIDTH);
-    printLine(ns, "Priority Floor:", `$${ns.formatNumber(totalNeeded)}`, "", CHAR_WIDTH);
+    printLine(ns, "Current Funds:", `$${ns.format.number(money)}`, "", CHAR_WIDTH);
+    printLine(ns, "Priority Floor:", `$${ns.format.number(totalNeeded)}`, "", CHAR_WIDTH);
     printBorder(ns, CHAR_WIDTH, "├", "┤");
 
     if (nextTarget !== "COMPLETED") {
       printLine(ns, "GOAL:", nextTarget, "", CHAR_WIDTH);
-      printLine(ns, "COST:", `$${ns.formatNumber(targetCost)}`, "", CHAR_WIDTH);
+      printLine(ns, "COST:", `$${ns.format.number(targetCost)}`, "", CHAR_WIDTH);
       printBorder(ns, CHAR_WIDTH, "├", "┤");
 
       if (money >= totalNeeded) {
@@ -70,7 +70,7 @@ export async function main(ns) {
       } else {
         printLine(ns, "ACTION:", "SAVING", "\u001B[33m", CHAR_WIDTH);
         // CONSOLIDATED LINE: Need and Progress combined
-        let needStr = `$${ns.formatNumber(totalNeeded - money)}`;
+        let needStr = `$${ns.format.number(totalNeeded - money)}`;
         printLine(ns, `Need: ${needStr}`, `Prog: ${ownedCount}/10`, "", CHAR_WIDTH);
       }
       
