@@ -68,7 +68,7 @@ These scripts target **Bitburner v3.0.0**. Notable API mappings:
 
 ---
 
-### `hydra.js` v13.7
+### `hydra.js` v13.8
 **Primary hacking engine** - Distributed attack coordinator.
 
 - **Function**: Manages hack/grow/weaken operations across the rooted network
@@ -76,11 +76,12 @@ These scripts target **Bitburner v3.0.0**. Notable API mappings:
 - **Key Features**:
   - Ranks targets by $/s at min security (`ns.formulas.hacking` when Formulas.exe is owned)
   - Prefers money targets with max ≥ `$100m` (drops n00dles when real hosts exist); if none are rooted and hackable, falls back to any money server so post-augment Hack 1 still farms XP
-  - Takes as many targets as estimated HWGW batches fit in 85% of network RAM (cap 16)
-  - Raises steal toward 90% and stacks a full weaken-time pipeline when the fleet has spare RAM
+  - Lists up to 16 money targets; stacked HWGW only on the top **4** primed HACK hosts
+  - Picks the largest steal (90%→20%) that packs onto real per-host free RAM
+  - Skips new batches when the fleet is ≥92% used (counts as `SKIP`, not a failed `BATCH`)
+  - Stacks a weaken-time pipeline when RAM remains
   - Deploys onto `home` first so extra cores and free home RAM get used
   - Preps with available RAM instead of 50-thread drips
-  - Launches a primed HWGW batch only if weaken, grow, **and** hack all fit; otherwise launches nothing
   - Footer shows `MODE: FORMULAS` when Formulas.exe is present
 
 **Display Columns**:
@@ -151,6 +152,16 @@ These scripts target **Bitburner v3.0.0**. Notable API mappings:
 **Safety Floor**: Maintains $100M + program cost reserve before purchasing.
 
 **Auto-shutdown**: Closes window and exits when all programs are owned.
+
+---
+
+### `rundark.js`
+**Darknet worm** - Probes nearby dnet hosts, cracks known `modelId`s, reallocates RAM, and loots caches.
+
+- **Function**: `run rundark.js` from a rooted darknet host (usually after TOR). Copies `openRam.js` / `runCache.js` onto each cracked neighbor.
+- **Password handling**: Empty string is valid (ZeroLogon). If a model cannot produce a password, that host is skipped instead of `exec`ing with `undefined`.
+- **Supported models**: ZeroLogon, FreshInstall_1.0, DeskMemo_3.1, CloudBlare(tm), OctantVoxel, Factori-Os, PHP 5.4, DeepGreen, BellaCuore, Laika4, NIL, Pr0verFl0
+- **DeepGreen**: Numeric only. Probe `000…`/`111…`/… to count each digit from the exact-match hint, then permute the collected digits.
 
 ---
 
@@ -270,7 +281,7 @@ score = (maxMoney × 0.20 × hackChance) / (weakenTime / 1000)
 
 Without Formulas.exe it falls back to `maxMoney × 0.20 / cycleTime`.
 
-It then takes targets in score order until estimated batch RAM would exceed **85%** of network RAM (cap **16**). Growth rate and min-sec are **not** extra multipliers (that was ranking n00dles over billion-dollar hosts). Once a `$100m+` host is rooted and within hacking level, tutorial boxes are dropped again.
+It then takes targets in score order until estimated batch RAM would exceed **85%** of network RAM (cap **16**). Stacked HWGW runs only on the top **4** primed HACK hosts. Growth rate and min-sec are **not** extra multipliers (that was ranking n00dles over billion-dollar hosts). Once a `$100m+` host is rooted and within hacking level, tutorial boxes are dropped again.
 
 ---
 
@@ -313,7 +324,8 @@ When launched via `startup.js`, modules should ideally arrange in this layout:
 
 | Script | Version | Last Update | Key Changes |
 |--------|---------|-------------|-------------|
-| hydra.js | 13.7 | 2026-11-29 | Fall back to n00dles-class targets when nothing meets the $100m floor |
+| hydra.js | 13.8 | 2026-12-01 | Top-4 primed HWGW, pack 90→20% steal, skip full-fleet retries |
+| rundark.js | - | 2026-12-08 | Crack DeepGreen/NIL/Factori-Os/Pr0verFl0; skip undefined passwords |
 | pserv.js | 3.8 | 2026-12-01 | Fleet upgrade budget is 25% of surplus (was 10%) |
 | manager.js | 5.4 | 2026-11-29 | Buys home RAM as soon as cash covers the upgrade + next program |
 | darkweb.js | 4.3 | 2026-11-28 | TOR hostname detection; `buy TOR router`; singularity fallback |
@@ -354,7 +366,7 @@ When launched via `startup.js`, modules should ideally arrange in this layout:
 
 ### Hydra Idle After Augment Install
 **Symptom**: Empty target list, `INCOME: 0`, `ACTIVE: 0/8000` at Hack 1
-**Solution**: Use current `hydra.js`. v13.7 farms n00dles-class servers until a `$100m+` host is rooted and hackable.
+**Solution**: Use current `hydra.js`. v13.8 farms n00dles-class servers until a `$100m+` host is rooted and hackable.
 
 ### Low Income Despite Many Targets
 **Symptom**: Income stagnant with multiple active targets
@@ -379,7 +391,9 @@ In `hydra.js`, modify:
 ```javascript
 const MIN_MONEY = 1e8;            // Prefer these; fall back if none are hackable
 const TARGET_RAM_FRACTION = 0.85; // Share of network RAM for HWGW batches
-const MAX_TARGETS = 16;           // Hard cap on simultaneous money targets
+const MAX_TARGETS = 16;           // Hard cap on the money-target list
+const MAX_PRIMED_BATCHES = 4;     // Stacked HWGW only on the best primed hosts
+const RAM_FULL_FRACTION = 0.92;   // Skip new HWGW above this utilization
 ```
 
 ### Budget Allocation Rate
